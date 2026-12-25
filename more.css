@@ -1,0 +1,108 @@
+/* ---------- photo deck: whole photo always visible ---------- */
+.deck{position:relative;width:min(100%,360px);aspect-ratio:4/5.1;margin:34px auto 0;touch-action:pan-y;cursor:pointer;-webkit-user-select:none;user-select:none}
+.shot{position:absolute;inset:0;margin:0;background:#fff;padding:10px 10px 46px;border-radius:8px;box-shadow:0 14px 30px #3b1a1255;transition:transform .7s cubic-bezier(.3,1.25,.5,1),opacity .5s}
+.shot .ph{position:relative;height:100%;overflow:hidden;border-radius:4px;background:#2a0309}
+.shot .ph i{position:absolute;inset:-20px;background:center/cover;filter:blur(16px) brightness(.7)}
+.shot img{position:relative;width:100%;height:100%;object-fit:contain;display:block;-webkit-user-drag:none}
+.shot.top img{animation:breathe 5s ease-in-out infinite alternate}
+@keyframes breathe{to{transform:scale(1.04)}}
+.shot figcaption{position:absolute;left:0;right:0;bottom:8px;font:400 24px var(--script);color:var(--red)}
+.shot.out{transform:translateX(125%) rotate(22deg)!important;opacity:0}
+.shot.out.lf{transform:translateX(-125%) rotate(-22deg)!important}
+.dots{display:flex;justify-content:center;gap:8px;margin-top:22px}
+.dots i{width:9px;height:9px;border-radius:9px;background:#c8961e66;transition:.3s}.dots i.on{width:26px;background:var(--red)}
+.tiny{font:400 14px var(--deva);color:var(--green);margin-top:6px}
+.zoom{margin-top:8px;background:none;border:2px solid var(--gold);color:var(--red);border-radius:30px;padding:7px 18px;font:700 14px var(--deva);cursor:pointer}
+/* ---------- countdown mandala ---------- */
+#count{isolation:isolate}
+.mandala{position:absolute;z-index:-1;left:50%;top:110px;width:340px;height:340px;translate:-50% -50%;border-radius:50%;opacity:.28;background:repeating-conic-gradient(#c8961e 0 4deg,#0000 4deg 12deg);-webkit-mask:radial-gradient(#0000 30%,#000 31% 44%,#0000 45% 52%,#000 53% 68%,#0000 70%);mask:radial-gradient(#0000 30%,#000 31% 44%,#0000 45% 52%,#000 53% 68%,#0000 70%);animation:spin 40s linear infinite}
+.cd div{animation:float 3s ease-in-out infinite alternate}.cd div:nth-child(2){animation-delay:-.7s}.cd div:nth-child(3){animation-delay:-1.4s}.cd div:nth-child(4){animation-delay:-2.1s}
+@keyframes float{to{translate:0 -7px}}
+/* ---------- evening sky for blessings ---------- */
+#ashirwad{isolation:isolate;background:linear-gradient(#1b1440,#4a2a63 45%,#a4506a 80%,#e8955a);color:#fdf5e6}
+#ashirwad>.h{color:var(--sun)}#ashirwad .bless{color:#ffe7ad}#ashirwad .form{color:var(--ink)}
+.lant{position:absolute;z-index:-1;bottom:-60px;width:26px;height:34px;border-radius:12px 12px 7px 7px;background:radial-gradient(circle at 50% 85%,#fff6c2,#ffb300 45%,#e8652d);box-shadow:0 0 20px 7px #ffa62b66;animation:rise2 linear infinite;pointer-events:none}
+@keyframes rise2{to{transform:translate(40px,-1100px) rotate(8deg)}}
+.diya{animation:float 1.6s ease-in-out infinite alternate}
+.diya:nth-child(even){animation-delay:-.8s}
+.diya:not(.lit)::before{opacity:.5;transform:scale(.3);animation:flame .6s ease-in-out infinite alternate}
+#ashirwad.all{animation:bright 1.6s ease}
+@keyframes bright{35%{filter:brightness(1.45)}}
+.form>*{opacity:0;transform:translateX(-40px);transition:.6s}
+.form.in>*{opacity:1;transform:none}
+.form.in>*:nth-child(2){transition-delay:.1s}.form.in>*:nth-child(3){transition-delay:.2s}.form.in>*:nth-child(4){transition-delay:.3s}.form.in>*:nth-child(5){transition-delay:.4s}.form.in>*:nth-child(6){transition-delay:.5s}.form.in>*:nth-child(7){transition-delay:.6s}
+/* ---------- headings come alive ---------- */
+.h{transition:letter-spacing .9s,opacity .9s,transform .9s cubic-bezier(.3,1.5,.5,1)}
+.h.wait{opacity:0;transform:translateY(24px) scale(.7)}
+.h::after{content:"";display:block;width:90px;height:3px;margin:6px auto 0;border-radius:3px;background:linear-gradient(90deg,#0000,var(--sun),#0000);transition:width 1s .3s}
+.h.wait::after{width:0}
+/* ---------- family slide ---------- */
+#end{isolation:isolate}
+#end .btn{animation:wob 2.4s ease-in-out infinite}
+#end .btn+.btn{animation-delay:-1.2s}
+@keyframes wob{0%,100%{transform:none}8%{transform:rotate(-5deg) scale(1.06)}16%{transform:rotate(5deg)}24%{transform:none}}
+.balloons{display:flex;justify-content:center;gap:10px;margin-top:14px}
+.bal{position:relative;width:66px;height:80px;margin-bottom:28px;border:0;border-radius:50% 50% 50% 50%/45% 45% 55% 55%;color:#fff;font:700 15px var(--serif);cursor:pointer;background:radial-gradient(circle at 32% 26%,#fff9 0 8px,#0000 10px),var(--c);box-shadow:inset -6px -8px 14px #0003;animation:float 1.8s ease-in-out infinite alternate}
+.bal::after{content:"";position:absolute;left:50%;top:100%;width:1.5px;height:30px;background:#8a6a46}
+.bal:nth-child(even){animation-delay:-.9s}
+.bal.gone{animation:burstb .35s forwards;pointer-events:none}
+@keyframes burstb{to{transform:scale(1.7);opacity:0}}
+.said{min-height:52px;font:400 17px/1.6 var(--deva);color:var(--red)}
+.redo{background:none;border:1px solid var(--gold);border-radius:20px;padding:4px 14px;font:400 13px var(--deva);color:var(--red);cursor:pointer}
+.bird{position:absolute;width:22px;height:10px;left:-30px;pointer-events:none;animation:drift linear infinite}
+.bird::before,.bird::after{content:"";position:absolute;top:0;width:12px;height:8px;border-top:2.5px solid #3b2a44;border-radius:50%;animation:flap .45s ease-in-out infinite alternate}
+.bird::before{left:0;transform-origin:right}.bird::after{left:10px;transform-origin:left}
+@keyframes flap{from{rotate:18deg}to{rotate:-18deg}}
+.bird::after{animation-direction:alternate-reverse}
+#end .walk{position:absolute;left:0;bottom:4px;height:54px;width:214px;animation:march 16s linear infinite;pointer-events:none}
+#end .walk svg{height:100%;width:100%;display:block}
+.mari{position:absolute;z-index:-1;font-size:20px;opacity:.55;animation:drifty 6s ease-in-out infinite alternate;pointer-events:none}
+@keyframes drifty{to{transform:translate(14px,-22px) rotate(160deg)}}
+#story,#events,#count,#invite,#reveal,#nati{isolation:isolate}
+@media (prefers-reduced-motion:reduce){.lant,.bird,.mari,.walk,.mandala{display:none!important}.cd div,.diya,.bal,.shot img,#end .btn{animation:none!important}.form>*{opacity:1;transform:none}}
+/* date highlight on the opening slide */
+.when{margin-top:8px;text-align:center;text-shadow:none}
+.when .dt{display:inline-flex;align-items:center;gap:10px;padding:5px 18px;border-radius:14px;background:linear-gradient(#8e1220,#6e0b17);border:2px solid #f4c430;color:#fff;box-shadow:0 0 0 4px #6e0b17aa,0 0 22px 6px #f4c43077;animation:dglow 1.8s ease-in-out infinite alternate}
+.when small{font:400 13px var(--deva);color:#ffe7ad}
+.when b{font:400 40px/1.1 'Rozha One',serif;color:#f4c430;border-inline:1px solid #f4c43088;padding:0 12px}
+.when span{font:400 15px/1.35 var(--deva);text-align:left}
+.when .pl{margin-top:8px;font:400 14px var(--deva);color:#fff;text-shadow:0 1px 6px #000}
+@keyframes dglow{to{box-shadow:0 0 0 4px #6e0b17aa,0 0 34px 12px #f4c430aa}}
+/* love story: whole photo on top, words underneath */
+.player{aspect-ratio:auto;display:grid;background:#2a0309}
+.slide{position:relative;inset:auto;grid-area:1/1;display:flex;flex-direction:column}
+.slide .ph{position:relative;aspect-ratio:4/3.15;overflow:hidden}
+.slide .ph i{position:absolute;inset:-20px;background:center/cover;filter:blur(16px) brightness(.55)}
+.slide .ph img{position:relative;width:100%;height:100%;object-fit:contain}
+.slide.on img{animation:kbw 5.5s ease-out both}
+@keyframes kbw{from{transform:scale(.92)}to{transform:scale(1)}}
+.cap{position:static;flex:1;padding:16px 16px 20px;background:linear-gradient(#4a0a14,#2a0309);border-top:2px solid #f4c43088}
+.nav{top:auto;bottom:auto;top:23%}
+.shot.top img{animation:breathe2 5s ease-in-out infinite alternate}
+@keyframes breathe2{from{transform:scale(.95)}to{transform:scale(1)}}
+/* envelope: one clean pocket, letter stays tucked inside */
+.env{transition:opacity .5s,transform .6s}
+.env .bk{z-index:0}
+.env .lt{z-index:1;top:16px;height:184px;transition:transform .8s .55s cubic-bezier(.3,1.2,.5,1)}
+.env .fp{z-index:2;background:linear-gradient(#b81f31,#9a1526);clip-path:polygon(0 0,50% 56%,100% 0,100% 100%,0 100%);border-bottom:0;border-radius:0 0 12px 12px}
+.env .fp::after{content:"";position:absolute;left:0;right:0;bottom:0;height:5px;background:var(--sun)}
+.env .fl2{z-index:3;height:60%;border-radius:12px 12px 0 0;backface-visibility:visible;transition:transform .6s,z-index 0s .3s}
+.env.open .fl2{z-index:0;transform:rotateX(180deg)}
+.env .seal{z-index:4}
+.env.open .lt{transform:translateY(-74px)}
+.env.away{opacity:0;transform:translateY(40px) scale(.9)}
+#invite .box.unfold{animation:unfold2 .9s cubic-bezier(.2,.8,.3,1) both}
+@keyframes unfold2{from{opacity:0;transform:translateY(46px) scale(.94)}}
+/* flowers only burst with activities, none falling all the time */
+.petal,.mari{display:none!important}
+/* sending love: one big heart on the photo, small ones drifting up */
+.fh{position:absolute;bottom:0;pointer-events:none;z-index:6;animation:fh-up 2.6s cubic-bezier(.3,.6,.4,1) both}
+.fh svg{display:block;width:100%;animation:fh-sway 1.1s ease-in-out infinite alternate;filter:drop-shadow(0 3px 6px #0006)}
+@keyframes fh-up{0%{transform:translateY(0) scale(.3);opacity:0}12%{opacity:1;transform:translateY(-30px) scale(1)}75%{opacity:.9}100%{transform:translateY(-430px) scale(.85);opacity:0}}
+@keyframes fh-sway{from{transform:translateX(-12px) rotate(-12deg)}to{transform:translateX(12px) rotate(12deg)}}
+.bigh{position:absolute;left:50%;top:32%;width:150px;translate:-50% -50%;pointer-events:none;z-index:5;animation:bigh 1.8s cubic-bezier(.3,1.4,.5,1) both}
+.bigh svg{display:block;width:100%;filter:drop-shadow(0 8px 20px #0008)}
+@keyframes bigh{0%{transform:scale(0);opacity:0}25%{transform:scale(1.1);opacity:1}40%{transform:scale(.95)}55%{transform:scale(1.08)}75%{transform:scale(1);opacity:1}100%{transform:scale(1.35);opacity:0}}
+.love{position:relative;z-index:7;transition:transform .12s}.love:active{transform:scale(.94)}
+#story{position:relative}
+.bigh{top:57%;width:104px}

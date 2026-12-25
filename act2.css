@@ -1,0 +1,37 @@
+/* bigger day cards for phones */
+#events{padding-left:8px;padding-right:8px}
+.day header b{font-size:28px}.day header{font-size:19px}
+.day li{font-size:21px;padding:12px 0}
+.day .note{font-size:17px}
+.play{margin:0 6px 10px;padding:16px 6px}
+.play h4{font-size:24px}
+.play .msg{font-size:19px;line-height:1.6;margin-top:10px}
+.play button.go{font-size:19px;padding:12px 30px;margin-top:12px}
+.hand{width:min(88%,270px);height:auto;aspect-ratio:150/190}
+/* baraat scene */
+.scene2{position:relative;margin-top:10px;border-radius:14px;overflow:hidden;border:2px solid var(--gold);background:#2b2050}
+.scene2 svg{display:block;width:100%;height:auto}
+.scene2 .party{transition:transform 7s linear;transform:translateX(0)}
+.scene2.go .party{transform:translateX(345px)}
+.scene2.go:not(.done) .hop{animation:hop .34s ease-in-out infinite alternate}
+.scene2.go:not(.done) .hop:nth-child(even){animation-delay:-.17s}
+@keyframes hop{to{translate:0 -5px}}
+.scene2 .lamps circle{animation:blink .7s steps(2) infinite}.scene2 .lamps circle:nth-child(even){animation-delay:-.35s}
+@keyframes blink{50%{opacity:.25}}
+.spark{position:absolute;width:6px;height:6px;border-radius:50%;pointer-events:none;box-shadow:0 0 8px 2px currentColor;background:currentColor;animation:spark 1.2s cubic-bezier(.1,.7,.4,1) forwards}
+@keyframes spark{to{transform:translate(var(--dx),var(--dy)) scale(.2);opacity:0}}
+/* dham */
+.pattal2{position:relative;width:min(100%,340px);aspect-ratio:1;margin:12px auto 0;border-radius:50%;background:radial-gradient(circle,#6d9c45,#4b7a2e 70%,#3c6526);border:6px solid #35591f;box-shadow:0 12px 24px #0005;overflow:hidden}
+.pattal2>svg{position:absolute;inset:0;width:100%;height:100%;opacity:.45}
+.food{position:absolute;translate:-50% -50%;width:29%;scale:0;transition:scale .55s cubic-bezier(.3,1.6,.5,1);filter:drop-shadow(0 6px 5px #0007)}
+.food svg{display:block;width:100%}
+.food.on{scale:1}
+.food.mid{width:37%}
+.food b{display:block;margin:-10px auto 0;width:max-content;position:relative;background:#fffaf0;border:1.5px solid var(--gold);border-radius:20px;padding:0 8px;font:400 13px/1.7 var(--deva);color:#3b1a12}
+/* children's balloons and message */
+.balloons{gap:8px}
+.bal{width:74px;height:92px;font-size:17px}
+.note2{margin:6px auto 0;max-width:340px;padding:18px 16px;border-radius:18px;border:2px solid var(--gold);background:#fffaf0;box-shadow:0 10px 24px #0002;font:400 19px/1.75 var(--deva);color:var(--red)}
+.note2.new{animation:note .6s cubic-bezier(.3,1.6,.5,1)}
+@keyframes note{from{transform:scale(.6);opacity:0}}
+.note2 small{display:block;font:700 14px var(--serif);letter-spacing:.14em;color:var(--green)}
