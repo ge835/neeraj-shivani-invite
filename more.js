@@ -5,12 +5,12 @@
   function watch(node,cb,th){if(!('IntersectionObserver' in window))return cb(true);new IntersectionObserver(function(es){cb(es[0].isIntersecting)},{threshold:th||.3}).observe(node)}
 
   /* ---- photo deck ---- */
-  var old=$('#gal'),caps=['साथ-साथ','हमेशा','एक नज़र','सगाई का दिन'];
-  var deck=el('<div class="deck" aria-label="फ़ोटो"></div>'),dots=el('<div class="dots"></div>');
-  var shots=$$('img',old).map(function(im,i){var src=im.getAttribute('src'),f=el('<figure class="shot"><div class="ph"><i></i><img alt="Neeraj और Shivani"></div><figcaption>'+caps[i]+'</figcaption></figure>');
+  var old=$('#gal'),caps=['Together','Forever','One Glance','Engagement Day'];
+  var deck=el('<div class="deck" aria-label="Photo"></div>'),dots=el('<div class="dots"></div>');
+  var shots=$$('img',old).map(function(im,i){var src=im.getAttribute('src'),f=el('<figure class="shot"><div class="ph"><i></i><img alt="Neeraj and Shivani"></div><figcaption>'+caps[i]+'</figcaption></figure>');
     $('img',f).src=src;$('i',f).style.backgroundImage='url("'+src+'")';deck.appendChild(f);dots.appendChild(document.createElement('i'));return f});
   old.parentNode.replaceChild(deck,old);
-  var tip=el('<p class="tiny">👈 फ़ोटो को सरकाइए 👉</p>'),zoom=el('<button type="button" class="zoom">🔍 बड़ा करके देखें</button>');
+  var tip=el('<p class="tiny">👈 Swipe the photos 👉</p>'),zoom=el('<button type="button" class="zoom">🔍 View larger</button>');
   deck.after(dots,tip,zoom);
   var order=shots.map(function(_,i){return i}),busy=false,timer,vis=false,tilt=[0,-5,4,-3];
   function lay(){order.forEach(function(id,d){var s=shots[id];s.style.zIndex=10-d;s.style.transform='translateY('+d*9+'px) scale('+(1-d*.035)+') rotate('+(d?tilt[d%4]:-1)+'deg)';s.classList.toggle('top',!d)});
@@ -40,8 +40,8 @@
 
   /* ---- family slide: balloons for the little ones, birds, walking baraat ---- */
   var end=$('#end'),names=$$('.sub',end)[0];
-  var kids=[['Darshu','#d7263d','शादी में ज़रूर आना! 💃'],['Om','#1f7a52','धाम खाए बिना मत जाना! 🍃'],['Shivi','#e8782d','नाटी साथ में डालेंगे! 🥁'],['Kuku','#7a2a8b','हम आपका इंतज़ार करेंगे! 🤗']];
-  var wrap=el('<div><p class="tiny">गुब्बारे फोड़िए, बच्चों का संदेश सुनिए</p><div class="balloons">'+kids.map(function(k){return '<button type="button" class="bal" style="--c:'+k[1]+'">'+k[0]+'</button>'}).join('')+'</div><p class="said" role="status"></p><button type="button" class="redo">↺ गुब्बारे फिर से</button></div>');
+  var kids=[['Darshu','#d7263d','Do come to the wedding! 💃'],['Om','#1f7a52','Don’t leave without the Dham! 🍃'],['Shivi','#e8782d','We’ll dance the Nati together! 🥁'],['Kuku','#7a2a8b','We’ll be waiting for you! 🤗']];
+  var wrap=el('<div><p class="tiny">Pop the balloons to hear from the children</p><div class="balloons">'+kids.map(function(k){return '<button type="button" class="bal" style="--c:'+k[1]+'">'+k[0]+'</button>'}).join('')+'</div><p class="said" role="status"></p><button type="button" class="redo">↺ Bring back the balloons</button></div>');
   names.after(wrap);
   var bals=$$('.bal',wrap),said=$('.said',wrap);
   bals.forEach(function(b,i){b.onclick=function(){b.classList.add('gone');said.textContent=kids[i][0]+': '+kids[i][2];var r=b.getBoundingClientRect(),c=['🎉','✨','🌸','💛'];
@@ -68,7 +68,7 @@
   function heart(k){var id='hg'+Math.random().toString(36).slice(2,7),c=shades[k%3];return '<svg viewBox="0 0 32 29"><defs><linearGradient id="'+id+'" x1="0" y1="0" x2="0" y2="1"><stop stop-color="'+c[0]+'"/><stop offset="1" stop-color="'+c[1]+'"/></linearGradient></defs><path fill="url(#'+id+')" d="M16 28C6 21 1 15.5 1 9.5C1 4.5 4.8 1 9 1c3 0 5.6 1.7 7 4.3C17.4 2.7 20 1 23 1c4.2 0 8 3.500 8 8.500C31 15.500 26 21 16 28Z"/><path d="M6 9c0-2.500 1.500-4 3.500-4.300" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" opacity=".7"/></svg>'}
   function add(parent,cls,html,life){var e=document.createElement('i');e.className=cls;e.innerHTML=html;parent.appendChild(e);setTimeout(function(){e.remove()},life);return e}
   btn.onclick=function(){
-    total++;btn.textContent='\u2764\uFE0F प्यार भेज दिया \u00D7 '+total;
+    total++;btn.textContent='\u2764\uFE0F Love sent \u00D7 '+total;
     add(player,'bigh',heart(0),1850);
     var box=story.getBoundingClientRect(),b=btn.getBoundingClientRect();
     for(var n=0;n<9;n++){var size=16+Math.random()*20,e=add(story,'fh',heart(n),3800);

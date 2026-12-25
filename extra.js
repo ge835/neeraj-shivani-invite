@@ -10,26 +10,26 @@
 
   /* activity sections */
   $('#invite').insertAdjacentHTML('beforebegin',
-    '<section class="act" id="reveal"><h2 class="h">शुभ तारीख़ खोजिए</h2><p class="hint">सुनहरी परत को उंगली से खुरचिए</p>'+
+    '<section class="act" id="reveal"><h2 class="h">Find the Big Date</h2><p class="hint">Scratch the golden layer with your finger</p>'+
     '<div class="scratch rv zm"><span>Save the Date</span><b>10 Feb 2027</b><span>Neeraj ❤ Shivani</span><canvas></canvas></div></section><div class="band"></div>');
 
   var man=function(c){return '<svg viewBox="0 0 52 110"><circle cx="26" cy="22" r="11" fill="#e6b48c"/><path d="M13 18q13-18 26 0z" fill="#d9d2c0"/><rect x="13" y="15" width="26" height="6" fill="'+c+'"/><path d="M26 33L8 92h36z" fill="#f2ead8"/><rect x="14" y="58" width="24" height="6" fill="'+c+'"/><path d="M19 40L3 58M33 40l16-18" stroke="#f2ead8" stroke-width="6" stroke-linecap="round"/><path d="M20 92v16M32 92v16" stroke="#5b3a22" stroke-width="6"/></svg>'};
   var woman=function(c){return '<svg viewBox="0 0 52 110"><path d="M11 24q15-30 30 0l4 34H7z" fill="'+c+'"/><circle cx="26" cy="24" r="10" fill="#efc19b"/><circle cx="26" cy="19" r="2" fill="#b3122a"/><path d="M26 34L5 104h42z" fill="'+c+'"/><path d="M9 92h34" stroke="#f4c430" stroke-width="5"/><path d="M19 42L3 24M33 42l16 18" stroke="'+c+'" stroke-width="6" stroke-linecap="round"/><path d="M21 104v5M31 104v5" stroke="#5b3a22" stroke-width="5"/></svg>'};
   var dhol='<svg viewBox="0 0 150 100"><path d="M28 18Q75 2 122 18V82Q75 98 28 82Z" fill="#a8461f"/><path d="M28 18L52 90L76 10L100 90L122 18" fill="none" stroke="#f4c430" stroke-width="3"/><ellipse cx="28" cy="50" rx="14" ry="32" fill="#f3e3c3" stroke="#5b2a12" stroke-width="5"/><ellipse cx="122" cy="50" rx="14" ry="32" fill="#f3e3c3" stroke="#5b2a12" stroke-width="5"/></svg>';
   $('#events').insertAdjacentHTML('afterend',
-    '<div class="band"></div><section id="nati"><p class="sub">पहाड़ी नाटी</p><h2 class="h">ढोल बजाओ, नाटी पाओ</h2>'+
+    '<div class="band"></div><section id="nati"><p class="sub">Pahari Nati</p><h2 class="h">Play the Dhol, Join the Nati</h2>'+
     '<div class="dancers">'+man('#b3122a')+woman('#d7263d')+man('#1f6b45')+woman('#e8782d')+man('#b3122a')+woman('#8e2a8b')+'</div>'+
-    '<button type="button" id="dhol" aria-label="ढोल बजाओ">'+dhol+'</button><p class="small">ढोल पर टैप कीजिए</p></section>');
+    '<button type="button" id="dhol" aria-label="Play the dhol">'+dhol+'</button><p class="small">Tap the dhol</p></section>');
 
   $('#end').insertAdjacentHTML('beforebegin',
-    '<section class="act" id="ashirwad"><h2 class="h">आशीर्वाद का दीया</h2><p class="hint">पाँचों दीये जलाकर जोड़ी को आशीर्वाद दीजिए</p>'+
-    '<div class="diyas">'+new Array(6).join('<button type="button" class="diya" aria-label="दीया जलाएँ"></button>')+'</div>'+
-    '<p class="bless" role="status">आपका आशीर्वाद मिल गया 🙏<br>Neeraj &amp; Shivani</p>'+
-    '<div class="orn"></div><h2 class="h">आप आ रहे हैं ना?</h2>'+
-    '<form class="form rv" id="rsvp"><label for="gn">आपका नाम</label><input id="gn" required maxlength="60" autocomplete="name">'+
-    '<label>कितने मेहमान</label><div class="step"><button type="button" data-v="-1" aria-label="कम करें">−</button><b id="gc">2</b><button type="button" data-v="1" aria-label="बढ़ाएँ">+</button></div>'+
-    '<label for="gm">जोड़ी के लिए संदेश</label><textarea id="gm" rows="2" maxlength="200"></textarea>'+
-    '<button class="btn" type="submit">WhatsApp पर भेजें</button></form></section><div class="band"></div>');
+    '<section class="act" id="ashirwad"><h2 class="h">Lamps of Blessing</h2><p class="hint">Light all five lamps to bless the couple</p>'+
+    '<div class="diyas">'+new Array(6).join('<button type="button" class="diya" aria-label="Light the lamp"></button>')+'</div>'+
+    '<p class="bless" role="status">Your blessings are received 🙏<br>Neeraj &amp; Shivani</p>'+
+    '<div class="orn"></div><h2 class="h">Will You Join Us?</h2>'+
+    '<form class="form rv" id="rsvp"><label for="gn">Your name</label><input id="gn" required maxlength="60" autocomplete="name">'+
+    '<label>Number of guests</label><div class="step"><button type="button" data-v="-1" aria-label="Fewer">−</button><b id="gc">2</b><button type="button" data-v="1" aria-label="More">+</button></div>'+
+    '<label for="gm">Message for the couple</label><textarea id="gm" rows="2" maxlength="200"></textarea>'+
+    '<button class="btn" type="submit">Send on WhatsApp</button></form></section><div class="band"></div>');
   toran($('#events'));toran($('#nati'));toran($('#invite'));
 
   /* scroll variety */
@@ -50,7 +50,7 @@
   var tag=new Audio('music.mp3');tag.loop=true;tag.preload='auto';tag.volume=.6;
   function start(){var p=tag.play();if(p)p.catch(function(){})}
   function music(v){on=v;if(v){audio();start()}else tag.pause();var b=$('#mus');b.classList.toggle('off',!v);b.textContent=v?'\uD83D\uDD0A':'\uD83D\uDD07';b.setAttribute('aria-pressed',v)}
-  var mus=el('<button type="button" class="fab off" id="mus" aria-label="संगीत चालू या बंद">🔇</button>'),flw=el('<button type="button" class="fab" id="flw" aria-label="फूल बरसाएँ">🌸</button>');
+  var mus=el('<button type="button" class="fab off" id="mus" aria-label="Music on or off">🔇</button>'),flw=el('<button type="button" class="fab" id="flw" aria-label="Shower flowers">🌸</button>');
   document.body.appendChild(mus);document.body.appendChild(flw);
   mus.onclick=function(){music(!on)};
   flw.onclick=function(){burst(innerWidth/2,innerHeight*.35,60)};
@@ -73,14 +73,14 @@
   /* RSVP: opens WhatsApp with the message typed in; the guest presses send */
   var count=2;
   $$('.step button').forEach(function(b){b.addEventListener('click',function(){count=Math.min(20,Math.max(1,count+ +b.dataset.v));$('#gc').textContent=count})});
-  $('#rsvp').addEventListener('submit',function(e){e.preventDefault();var m=$('#gm').value.trim(),txt='नमस्ते! मैं '+$('#gn').value.trim()+', Neeraj और Shivani की शादी में आ रहे हैं। मेहमान: '+count+(m?'\n'+m:'');
+  $('#rsvp').addEventListener('submit',function(e){e.preventDefault();var m=$('#gm').value.trim(),txt='Hello! This is '+$('#gn').value.trim()+', and I am coming to Neeraj and Shivani’s wedding. Guests: '+count+(m?'\n'+m:'');
     window.open('https://wa.me/919868401761?text='+encodeURIComponent(txt),'_blank','noopener')});
 
   /* scratch card */
   var box=$('.scratch'),c=box.querySelector('canvas'),x=c.getContext('2d'),down=false;
   c.width=320;c.height=190;
   var g=x.createLinearGradient(0,0,320,190);g.addColorStop(0,'#b8860b');g.addColorStop(.5,'#f7d774');g.addColorStop(1,'#b8860b');
-  x.fillStyle=g;x.fillRect(0,0,320,190);x.fillStyle='#6e0b17';x.textAlign='center';x.font='700 24px serif';x.fillText('यहाँ खुरचिए ✨',160,103);
+  x.fillStyle=g;x.fillRect(0,0,320,190);x.fillStyle='#6e0b17';x.textAlign='center';x.font='700 24px serif';x.fillText('Scratch here ✨',160,103);
   x.globalCompositeOperation='destination-out';
   var last=null;
   function rub(e){if(!down)return;var r=c.getBoundingClientRect(),px=(e.clientX-r.left)*320/r.width,py=(e.clientY-r.top)*190/r.height,q=last||[px,py];

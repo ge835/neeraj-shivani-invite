@@ -28,16 +28,16 @@
   var arms='<path d="M9 22L-3 8M13 22L25 8" stroke="#f2ead8" stroke-width="4" stroke-linecap="round"/>';
   var stars='';for(var i=0;i<40;i++)stars+='<circle cx="'+(i*97%400)+'" cy="'+(i*41%90+6)+'" r="'+(i%3?1:1.6)+'" fill="#fff"/>';
   var lamps='';for(var k=0;k<13;k++)lamps+='<circle cx="'+(288+k*8.500)+'" cy="'+(112+Math.sin(k/12*3.14)*9)+'" r="3" fill="'+['#f4c430','#ff5d73','#7ee0a0'][k%3]+'"/>';
-  var svg='<svg viewBox="0 0 400 236" role="img" aria-label="बारात"><defs><linearGradient id="sk" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#171244"/><stop offset=".7" stop-color="#7a3f6e"/><stop offset="1" stop-color="#e8955a"/></linearGradient><clipPath id="door"><rect x="-60" y="0" width="399" height="236"/></clipPath></defs>'+
+  var svg='<svg viewBox="0 0 400 236" role="img" aria-label="Baraat"><defs><linearGradient id="sk" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#171244"/><stop offset=".7" stop-color="#7a3f6e"/><stop offset="1" stop-color="#e8955a"/></linearGradient><clipPath id="door"><rect x="-60" y="0" width="399" height="236"/></clipPath></defs>'+
     '<rect width="400" height="236" fill="url(#sk)"/>'+stars+'<circle cx="200" cy="40" r="13" fill="#ffe9a8"/>'+
     '<path d="M0 160L60 90 105 135 170 70 240 145 300 95 400 165V236H0Z" fill="#4a4a72"/><path d="M170 70l-19 22 12-3 8 8 9-9 10 5zM60 90l-14 16 9-2 6 6 7-8 8 4z" fill="#fff"/><path d="M0 172Q100 138 200 168T400 160V236H0Z" fill="#2c4a3a"/>'+
-    house(8,112,62,92,'टिक्करी घुरालां')+house(284,86,108,118,'भरथवां',true)+
+    house(8,112,62,92,'Tikkri Ghuralan')+house(284,86,108,118,'Bharthwan',true)+
     '<rect y="206" width="400" height="30" fill="#2a1a14"/><path d="M0 204h400" stroke="#c9a06a" stroke-width="6"/>'+
     '<g class="lamps">'+lamps+'</g>'+
-    '<text x="52" y="226" text-anchor="middle" font-size="15" fill="#ffe9a8">टिक्करी घुरालां</text><text x="338" y="226" text-anchor="middle" font-size="15" fill="#ffe9a8">भरथवां</text>'+
+    '<text x="52" y="226" text-anchor="middle" font-size="15" fill="#ffe9a8">Tikkri Ghuralan</text><text x="338" y="226" text-anchor="middle" font-size="15" fill="#ffe9a8">Bharthwan</text>'+
     '<g clip-path="url(#door)"><g class="party">'+man(0,148,'#e8782d',arms)+man(24,150,'#1f6b45',arms)+man(50,149,'#7a2a8b',drum)+man(84,149,'#f2ead8',horn)+groom+man(228,150,'#b3122a',arms)+'</g></g></svg>';
   var p2=days[1].querySelector('.play');
-  p2.innerHTML='<h4>🐎 बारात रवाना कीजिए</h4><div class="scene2">'+svg+'</div><button type="button" class="go">चलो बारात!</button><p class="msg" role="status">टिक्करी घुरालां से भरथवां</p>';
+  p2.innerHTML='<h4>🐎 Send off the Baraat</h4><div class="scene2">'+svg+'</div><button type="button" class="go">Start the Baraat!</button><p class="msg" role="status">Tikkri Ghuralan to Bharthwan</p>';
   var sc=p2.querySelector('.scene2'),go=p2.querySelector('.go'),msg=p2.querySelector('.msg'),ac;
 
   function bang(){if(muted())return;var C=window.AudioContext||window.webkitAudioContext;if(!C)return;ac=ac||new C();if(ac.state==='suspended')ac.resume();
@@ -50,8 +50,8 @@
   go.onclick=function(){
     if(sc.classList.contains('done'))return show();
     if(sc.classList.contains('go'))return;
-    sc.classList.add('go');go.disabled=true;go.textContent='बारात चल पड़ी…';msg.textContent='ढोल-नगाड़ों के साथ बारात निकली 🥁';
-    setTimeout(function(){sc.classList.add('done');go.disabled=false;go.textContent='🎆 और पटाखे';msg.textContent='बारात पहुँच गई! स्वागत है 🎉';show()},7100)};
+    sc.classList.add('go');go.disabled=true;go.textContent='Baraat on the way…';msg.textContent='The Baraat sets off with drums 🥁';
+    setTimeout(function(){sc.classList.add('done');go.disabled=false;go.textContent='🎆 More fireworks';msg.textContent='The Baraat has arrived! Welcome 🎉';show()},7100)};
 
   /* ---------- dham ---------- */
   function bowl(inner){return '<svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="49" fill="#7d9a3e"/><path d="M50 1v98M1 50h98M15 15l70 70M85 15L15 85" stroke="#5f7a2b" stroke-width="1.5"/><circle cx="50" cy="50" r="41" fill="#5f7a2b"/>'+inner+'</svg>'}
@@ -62,31 +62,31 @@
   function gravy(c){return '<circle cx="50" cy="50" r="38" fill="'+c+'"/><path d="M26 38q14-16 34-10" stroke="#fff" stroke-width="3" fill="none" opacity=".3" stroke-linecap="round"/>'}
   function leaf(x,y,a){return '<path d="M'+x+' '+y+'q4-4 8 0q-4 4-8 0z" fill="#2f7a2c" transform="rotate('+a+' '+x+' '+y+')"/>'}
   var food=[
-    ['चावल',50,50,bowl('<circle cx="50" cy="50" r="35" fill="#f1ede0"/>'+bits(170,33,grain('#fffefa'))),'mid'],
-    ['राजमाह मदरा',50,17,bowl(gravy('#d9a05a')+bits(20,28,bean('#7d2a1c',7,4.500))+bits(9,30,leaf))],
-    ['तेलिया माह',78,33,bowl(gravy('#4a3a22')+bits(60,31,bean('#241a10',3.800,2.800))+bits(9,28,function(x,y){return '<circle cx="'+x+'" cy="'+y+'" r="1.800" fill="#f2b632"/>'}))],
-    ['चने का खट्टा',78,67,bowl(gravy('#7c3b17')+bits(17,27,bean('#d99a4e',6,5.500))+bits(6,26,leaf))],
-    ['मीठा भात',50,83,bowl('<circle cx="50" cy="50" r="36" fill="#e99a16"/>'+bits(130,33,grain('#ffc83a'))+bits(8,26,bean('#f6e7c4',5,3))+bits(9,28,bean('#5a2316',3,2.500)))],
-    ['कढ़ी',22,67,bowl(gravy('#f0c933')+bits(5,22,function(x,y){return '<circle cx="'+x+'" cy="'+y+'" r="10" fill="#c98a1e"/><circle cx="'+(x-3)+'" cy="'+(y-3)+'" r="4" fill="#e6b04a"/>'})+bits(12,30,function(x,y){return '<circle cx="'+x+'" cy="'+y+'" r="1.300" fill="#3b2a10"/>'}))],
-    ['सेपू बड़ी',22,33,bowl(gravy('#5d7a22')+bits(9,24,function(x,y,a){return '<rect x="'+(x-7)+'" y="'+(y-6)+'" width="14" height="12" rx="3" fill="#b9a24a" stroke="#6b5a1c" stroke-width="1.500" transform="rotate('+a+' '+x+' '+y+')"/>'}))]];
+    ['Rice',50,50,bowl('<circle cx="50" cy="50" r="35" fill="#f1ede0"/>'+bits(170,33,grain('#fffefa'))),'mid'],
+    ['Rajma Madra',50,17,bowl(gravy('#d9a05a')+bits(20,28,bean('#7d2a1c',7,4.500))+bits(9,30,leaf))],
+    ['Teliya Mah',78,33,bowl(gravy('#4a3a22')+bits(60,31,bean('#241a10',3.800,2.800))+bits(9,28,function(x,y){return '<circle cx="'+x+'" cy="'+y+'" r="1.800" fill="#f2b632"/>'}))],
+    ['Chana Khatta',78,67,bowl(gravy('#7c3b17')+bits(17,27,bean('#d99a4e',6,5.500))+bits(6,26,leaf))],
+    ['Sweet Rice',50,83,bowl('<circle cx="50" cy="50" r="36" fill="#e99a16"/>'+bits(130,33,grain('#ffc83a'))+bits(8,26,bean('#f6e7c4',5,3))+bits(9,28,bean('#5a2316',3,2.500)))],
+    ['Kadhi',22,67,bowl(gravy('#f0c933')+bits(5,22,function(x,y){return '<circle cx="'+x+'" cy="'+y+'" r="10" fill="#c98a1e"/><circle cx="'+(x-3)+'" cy="'+(y-3)+'" r="4" fill="#e6b04a"/>'})+bits(12,30,function(x,y){return '<circle cx="'+x+'" cy="'+y+'" r="1.300" fill="#3b2a10"/>'}))],
+    ['Sepu Badi',22,33,bowl(gravy('#5d7a22')+bits(9,24,function(x,y,a){return '<rect x="'+(x-7)+'" y="'+(y-6)+'" width="14" height="12" rx="3" fill="#b9a24a" stroke="#6b5a1c" stroke-width="1.500" transform="rotate('+a+' '+x+' '+y+')"/>'}))]];
   var veins='';for(var v=0;v<24;v++){var a=v/24*6.283;veins+='<path d="M50 50L'+(50+Math.cos(a)*50)+' '+(50+Math.sin(a)*50)+'" stroke="#a9cf7a" stroke-width=".5"/>'}
   var p3=days[2].querySelector('.play');
-  p3.innerHTML='<h4>🍃 पत्तल पर धाम परोसिए</h4><div class="pattal2"><svg viewBox="0 0 100 100" aria-hidden="true">'+veins+'</svg>'+food.map(function(f){return '<div class="food '+(f[4]||'')+'" style="left:'+f[1]+'%;top:'+f[2]+'%">'+f[3]+'<b>'+f[0]+'</b></div>'}).join('')+'</div><button type="button" class="go">परोसो</button><p class="msg" role="status">एक-एक करके पकवान परोसिए</p>';
+  p3.innerHTML='<h4>🍃 Serve the Dham</h4><div class="pattal2"><svg viewBox="0 0 100 100" aria-hidden="true">'+veins+'</svg>'+food.map(function(f){return '<div class="food '+(f[4]||'')+'" style="left:'+f[1]+'%;top:'+f[2]+'%">'+f[3]+'<b>'+f[0]+'</b></div>'}).join('')+'</div><button type="button" class="go">Serve</button><p class="msg" role="status">Serve the dishes one by one</p>';
   var fs=p3.querySelectorAll('.food'),srv=p3.querySelector('.go'),dm=p3.querySelector('.msg'),n=0;
-  srv.onclick=function(){if(n===fs.length){n=0;[].forEach.call(fs,function(f){f.classList.remove('on')});srv.textContent='परोसो';dm.textContent='एक-एक करके पकवान परोसिए';return}
-    var f=fs[n++];f.classList.add('on');dm.textContent=f.querySelector('b').textContent+' परोसा गया 😋';srv.textContent='और परोसो ('+n+'/'+fs.length+')';
-    if(n===fs.length){dm.textContent='धाम तैयार है, भोजन कीजिए 🙏';srv.textContent='↺ फिर से'}};
+  srv.onclick=function(){if(n===fs.length){n=0;[].forEach.call(fs,function(f){f.classList.remove('on')});srv.textContent='Serve';dm.textContent='Serve the dishes one by one';return}
+    var f=fs[n++];f.classList.add('on');dm.textContent=f.querySelector('b').textContent+' is served 😋';srv.textContent='Serve more ('+n+'/'+fs.length+')';
+    if(n===fs.length){dm.textContent='The Dham is ready, please enjoy 🙏';srv.textContent='↺ Again'}};
 
   /* ---------- children's balloons ---------- */
   var wrap=document.querySelector('#end .balloons');if(!wrap)return;
   var box=wrap.parentNode,old=box.querySelector('.said'),redo=box.querySelector('.redo');
   var note=document.createElement('div');note.className='note2';note.setAttribute('role','status');old.parentNode.replaceChild(note,old);
-  var first='<small>बच्चों की तरफ़ से</small>हमारे घर खुशियों की बारात आ रही है।<br>आप आएँगे तो रौनक दोगुनी हो जाएगी! 💛';
-  var lines=['आप सब ज़रूर आना, हम साथ में खूब नाचेंगे! 💃','धाम का स्वाद चखे बिना वापस मत जाना! 🍃','आपका आशीर्वाद ही सबसे प्यारा तोहफ़ा है 🙏','हम दरवाज़े पर आपका इंतज़ार करेंगे! 🤗'];
+  var first='<small>From the children</small>A parade of happiness is coming to our home.<br>Your visit will double the joy! 💛';
+  var lines=['Everyone please come, we’ll dance a lot together! 💃','Don’t go back without tasting the Dham! 🍃','Your blessings are the sweetest gift 🙏','We’ll be waiting for you at the door! 🤗'];
   function say(h){note.innerHTML=h;note.classList.remove('new');void note.offsetWidth;note.classList.add('new')}
   say(first);
   var bals=wrap.querySelectorAll('.bal'),popped=0;
   [].forEach.call(bals,function(b,i){var prev=b.onclick;b.onclick=function(){if(b.classList.contains('gone'))return;if(prev)prev.call(b);popped++;if(popped===bals.length)setTimeout(function(){if(popped===bals.length)wrap.style.display='none'},600);
-    say('<small>'+b.textContent+' का संदेश</small>'+lines[i]+(popped===bals.length?'<br>— <b>दर्शु, ओम, शिवी और कुक्कू</b>':''))}});
+    say('<small>'+b.textContent+'’s message</small>'+lines[i]+(popped===bals.length?'<br>— <b>Darshu, Om, Shivi & Kuku</b>':''))}});
   redo.onclick=function(){popped=0;wrap.style.display='';[].forEach.call(bals,function(b){b.classList.remove('gone')});say(first)};
 })();
